@@ -37,3 +37,30 @@ Le serveur gère les erreurs sans planter : paramètres invalides, 401, 403, 404
 Preuve du test dans Copilot Chat (mode Agent), invite : « Utilise fetch_github_issues pour afficher les 5 dernières issues de microsoft/vscode. »
 - `screenshots/fetch_github_issues_permission.png` : VS Code demande l'accord avant d'appeler l'outil `github-ops: fetch_github_issues` avec `{ "owner": "microsoft", "repo": "vscode" }`.
 - `screenshots/fetch_github_issues_result.png` : Sentinel affiche les 5 issues ouvertes (#353441 à #353431), puis met à jour `MEMORY.md` avec le dépôt suivi.
+
+## Tâche 2 : le test du chaos (gestion d'erreur)
+
+`fetch` ne lève pas d'exception sur une réponse HTTP en erreur (401, 404…) : `mcp_server.js` teste donc `response.ok`. Toute erreur revient à l'Agent au format MCP, avec `isError: true` au même niveau que `content`. Le texte est un JSON lisible par l'Agent :
+
+```json
+{
+  "error": {
+    "type": "AUTHENTICATION_FAILED",
+    "message": "Token GitHub invalide ou expiré.",
+    "status": 401,
+    "github_message": "Bad credentials",
+    "repository": "facebook/react",
+    "action": "Ne pas réessayer : vérifier ou régénérer GITHUB_TOKEN dans .env, puis redémarrer le serveur MCP."
+  }
+}
+```
+
+Types gérés : `AUTHENTICATION_FAILED` (401), `RATE_LIMITED` et `FORBIDDEN` (403), `NOT_FOUND` (404), `GITHUB_UNAVAILABLE` (5xx), `HTTP_ERROR`, `INVALID_RESPONSE`, `TIMEOUT`, `NETWORK_ERROR`, `INVALID_PARAMS`, `UNKNOWN_TOOL`. Les gestionnaires `unhandledRejection` et `uncaughtException` journalisent une erreur imprévue sans arrêter Node.js.
+
+Sabotage : la clé `env.GITHUB_TOKEN` de `.vscode/mcp.json` reçoit une valeur invalide. Une variable d'environnement déjà définie passe avant celle de `.env` : le vrai token reste intact dans `.env`.
+
+Preuve du test dans Copilot Chat (mode Agent), avec le token saboté, invite : « Récupère les issues du repo facebook/react en utilisant explicitement ton outil MCP fetch_github_issues. »
+- `screenshots/chaos_test_permission.png` : VS Code demande l'accord avant d'appeler `github-ops: fetch_github_issues` avec `{ "owner": "facebook", "repo": "react" }`.
+- `screenshots/chaos_test_result.png` : l'Agent comprend l'échec (« HTTP 401 — Bad credentials »), n'invente aucune issue et ne réessaie pas, comme le demande le champ `action`.
+
+Après le test, la clé `env` est retirée de `.vscode/mcp.json` : le serveur reprend le vrai token de `.env`.

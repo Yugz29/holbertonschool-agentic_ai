@@ -21,7 +21,8 @@
 - Règle absolue : vérifier les issues GitHub avant de coder ou modifier le dashboard.
 - Règle absolue : aucun framework lourd (React, Vue…).
 - Tâche 1 : l'accès à GitHub passe par le serveur MCP `github-ops` (`mcp_server.js`), outil `fetch_github_issues(owner, repo)` : 5 dernières issues ouvertes, pull requests exclues. Le token est lu dans `.env` par `process.loadEnvFile` ; sans token, l'API publique répond aussi (limite de débit plus basse).
+- Tâche 2 : toute erreur de l'outil revient à l'Agent avec `isError: true` et un JSON `error` (`type`, `status`, `github_message`, `action`). Sur `AUTHENTICATION_FAILED`, l'Agent ne réessaie pas : il signale le problème de token. Le processus Node.js ne s'arrête jamais sur une erreur.
 
 ## 📊 État actuel & prochaine étape
-- Fait : fichiers de contexte de l'Agent (tâche 0) ; serveur MCP `github-ops` (tâche 1) ; dépôt suivi défini sur `microsoft/vscode` (test de la tâche 1 dans Copilot).
+- Fait : fichiers de contexte de l'Agent (tâche 0) ; serveur MCP `github-ops` (tâche 1) ; dépôt suivi défini sur `microsoft/vscode` (test de la tâche 1 dans Copilot) ; gestion d'erreur HTTP de l'outil MCP (tâche 2).
 - Prochaine étape : brancher l'accès à l'API GitHub dans le dashboard.
