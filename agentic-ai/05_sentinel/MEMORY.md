@@ -7,8 +7,8 @@
 - But : interroger l'API REST GitHub (issues d'un dépôt public) et produire un dashboard de suivi des bugs.
 
 ## 📦 Dépôt suivi
-- `owner` : _à renseigner_
-- `repo` : _à renseigner_
+- `owner` : `microsoft`
+- `repo` : `vscode`
 - Endpoint : `GET https://api.github.com/repos/{owner}/{repo}/issues`
 
 ## 🛠️ Stack & Conventions
@@ -20,7 +20,8 @@
 - Tâche 0 : les règles de Sentinel vivent dans `.github/copilot-instructions.md` (chargé automatiquement par GitHub Copilot) ; ce fichier sert de mémoire entre les sessions.
 - Règle absolue : vérifier les issues GitHub avant de coder ou modifier le dashboard.
 - Règle absolue : aucun framework lourd (React, Vue…).
+- Tâche 1 : l'accès à GitHub passe par le serveur MCP `github-ops` (`mcp_server.js`), outil `fetch_github_issues(owner, repo)` : 5 dernières issues ouvertes, pull requests exclues. Le token est lu dans `.env` par `process.loadEnvFile` ; sans token, l'API publique répond aussi (limite de débit plus basse).
 
 ## 📊 État actuel & prochaine étape
-- Fait : fichiers de contexte de l'Agent (tâche 0).
-- Prochaine étape : choisir le dépôt suivi et brancher l'accès à l'API GitHub.
+- Fait : fichiers de contexte de l'Agent (tâche 0) ; serveur MCP `github-ops` (tâche 1) ; dépôt suivi défini sur `microsoft/vscode` (test de la tâche 1 dans Copilot).
+- Prochaine étape : brancher l'accès à l'API GitHub dans le dashboard.

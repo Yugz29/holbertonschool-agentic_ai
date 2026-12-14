@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-github-ops-mcp",
+  "version": "1.0.0",
+  "description": "Serveur MCP GitHub Ops de l'Agent Sentinel",
+  "type": "module",
+  "main": "mcp_server.js",
+  "scripts": {
+    "start": "node mcp_server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
