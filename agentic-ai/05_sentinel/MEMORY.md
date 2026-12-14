@@ -24,5 +24,6 @@
 - Tâche 2 : toute erreur de l'outil revient à l'Agent avec `isError: true` et un JSON `error` (`type`, `status`, `github_message`, `action`). Sur `AUTHENTICATION_FAILED`, l'Agent ne réessaie pas : il signale le problème de token. Le processus Node.js ne s'arrête jamais sur une erreur.
 
 ## 📊 État actuel & prochaine étape
-- Fait : fichiers de contexte de l'Agent (tâche 0) ; serveur MCP `github-ops` (tâche 1) ; dépôt suivi défini sur `microsoft/vscode` (test de la tâche 1 dans Copilot) ; gestion d'erreur HTTP de l'outil MCP (tâche 2).
-- Prochaine étape : brancher l'accès à l'API GitHub dans le dashboard.
+- Fait : fichiers de contexte de l'Agent (tâche 0) ; serveur MCP `github-ops` (tâche 1) ; dépôt suivi défini sur `microsoft/vscode` (test de la tâche 1 dans Copilot) ; gestion d'erreur HTTP de l'outil MCP (tâche 2) ; dashboard statique Vanilla JS avec l'instantané des cinq issues réelles récupérées le 2026-12-14 et actualisation via l'API publique (tâche 3). Vérifiés : ouverture directe en `file://`, rendu des cartes et indicateurs, actualisation réelle réussie.
+- Décision de la tâche 3 : le navigateur actualise sans token, conformément à la contrainte d'ouverture directe par `file://`; le snapshot sert de contenu initial hors connexion.
+- Prochaine étape : aucune pour la tâche 3.

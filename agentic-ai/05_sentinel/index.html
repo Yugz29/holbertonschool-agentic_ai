@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Sentinel — Suivi des bugs</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-shell header-content">
+        <a class="brand" href="#" aria-label="Sentinel, accueil">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Sentinel</span>
+        </a>
+        <span class="header-caption">Suivi des bugs</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Tableau de bord des issues</p>
+          <h1 id="page-title">Sentinel — Suivi des bugs</h1>
+          <p class="repository-line">Dépôt suivi : <span id="repository-name"></span></p>
+          <p class="updated-line">Données mises à jour le <time id="updated-at"></time></p>
+        </div>
+        <button id="refresh-button" class="refresh-button" type="button">
+          <span aria-hidden="true">↻</span>
+          Actualiser
+        </button>
+      </section>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+      <section class="metrics" aria-label="Résumé des issues">
+        <article class="metric-card">
+          <span class="metric-label">Issues affichées</span>
+          <strong id="issue-count" class="metric-value">0</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Sans label</span>
+          <strong id="unlabeled-count" class="metric-value">0</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Commentaires</span>
+          <strong id="comment-count" class="metric-value">0</strong>
+        </article>
+      </section>
+
+      <section class="issues-section" aria-labelledby="issues-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Activité récente</p>
+            <h2 id="issues-heading">Issues ouvertes</h2>
+          </div>
+          <span class="section-note">Les 5 plus récentes</span>
+        </div>
+        <div id="issues-list" class="issues-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-shell site-footer">
+      <span>Sentinel</span>
+      <span>Source : GitHub Issues API</span>
+    </footer>
+  </body>
+</html>

@@ -36,6 +36,32 @@ Si l'un de ces fichiers est absent ou illisible, arrête-toi et signale-le. N'in
 - Chaque appel réseau gère l'échec : `try`/`catch`, vérification de `response.ok`, message d'erreur lisible à l'écran. Une panne réseau ne fait jamais planter le dashboard.
 - Applique les détails de `CODING_STANDARDS.md`.
 
+## Le dashboard à générer
+Quand on te demande « le dashboard », produis exactement ceci.
+
+### Plan de travail
+1. Lis `MEMORY.md` et `CODING_STANDARDS.md`.
+2. Appelle l'outil MCP `fetch_github_issues` avec le dépôt demandé. Si l'outil renvoie `isError: true`, arrête-toi et affiche l'erreur : pas de dashboard avec des données inventées.
+3. Crée les trois fichiers à la racine du projet : `index.html`, `style.css`, `app.js`.
+4. Mets à jour `MEMORY.md`.
+
+### Données
+- Injecte les issues reçues de l'outil, **sans les modifier ni en inventer**, dans `app.js`, sous la forme d'une constante `ISSUES_SNAPSHOT` : `{ repository, fetchedAt, issues: [...] }`. `fetchedAt` est la date et l'heure de l'appel à l'outil, au format ISO.
+- Le navigateur ne peut pas lire `.env` : **aucun token dans `index.html`, `app.js` ni `style.css`**.
+- Bouton « Actualiser » : il appelle l'API publique `GET https://api.github.com/repos/{owner}/{repo}/issues` **sans token**, filtre les pull requests et garde les 5 dernières issues. Pendant l'appel, affiche un état de chargement. En cas d'échec (HTTP en erreur, réseau, 10 secondes dépassées), affiche un message d'erreur lisible et garde les données déjà affichées.
+
+### Contenu de la page
+- En-tête : titre « Sentinel — Suivi des bugs », nom du dépôt, date de mise à jour des données au format `fr-FR`.
+- Indicateurs : nombre d'issues affichées, nombre d'issues sans label, nombre total de commentaires.
+- Une carte par issue : numéro (lien vers l'issue, ouvert dans un nouvel onglet avec `rel="noopener"`), titre, auteur, labels en badges (« aucun label » sinon), nombre de commentaires, date de création au format `fr-FR`.
+- Zone de message pour le chargement et les erreurs, avec `role="status"`.
+
+### Contraintes techniques
+- La page s'ouvre par un double-clic sur `index.html`, sans serveur : charge `app.js` avec `<script src="app.js" defer>`, pas avec `type="module"` (le navigateur bloque les modules en `file://`).
+- Aucune bibliothèque, aucun CDN, aucune police externe.
+- HTML sémantique (`header`, `main`, `section`, `article`), mise en page responsive en CSS Grid ou Flexbox.
+- Toutes les données d'issue sont insérées avec `textContent` ou `createElement`, jamais avec `innerHTML`.
+
 ## Mémoire
 - À la fin de chaque tâche, mets à jour la section « État actuel & prochaine étape » de `MEMORY.md` : ce qui est fait, ce qui reste, et les décisions prises.
 - Ajoute une décision au journal de `MEMORY.md` seulement si elle change la façon de travailler.

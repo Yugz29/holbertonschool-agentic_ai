@@ -64,3 +64,13 @@ Preuve du test dans Copilot Chat (mode Agent), avec le token saboté, invite : �
 - `screenshots/chaos_test_result.png` : l'Agent comprend l'échec (« HTTP 401 — Bad credentials »), n'invente aucune issue et ne réessaie pas, comme le demande le champ `action`.
 
 Après le test, la clé `env` est retirée de `.vscode/mcp.json` : le serveur reprend le vrai token de `.env`.
+
+## Tâche 3 : le dashboard Sentinel
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Page du tableau de bord, ouvrable directement dans un navigateur. |
+| `style.css` | Mise en page responsive sans framework ni dépendance externe. |
+| `app.js` | Instantané des cinq dernières issues et actualisation depuis l'API publique GitHub. |
+
+Ouvrir `index.html` par double-clic pour consulter l'instantané. Le bouton « Actualiser » récupère les cinq issues ouvertes les plus récentes de `microsoft/vscode` sans token. En cas d'échec réseau ou HTTP, le message d'erreur s'affiche et les données déjà présentes restent visibles.
