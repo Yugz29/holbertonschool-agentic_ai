@@ -3,5 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    user: node
     volumes:
       - ./tasks.json:/app/tasks.json:ro
